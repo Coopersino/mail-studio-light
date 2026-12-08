@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Редактор письма Ivan 01: текст, подпись, ссылка кнопки и экспорт HTML.">
+  <meta name="description" content="Редактор письма Ivan 01: текст, подпись и экспорт HTML.">
   <meta name="theme-color" content="#244b3b">
   <title>Письмо · Ivan 01</title>
   <!-- HERO: авторский новогодний хедер рядом с полями письма. -->
@@ -106,16 +106,12 @@
   <main class="workspace">
     <section class="editor" aria-label="Редактор письма">
       <p class="step">01 / Содержание</p>
-      <p class="lead">Заполните текстовые поля или оставьте текст как есть и добавьте ссылку в кнопку</p>
+      <p class="lead">Заполните текстовые поля или оставьте текст как есть</p>
       <label class="label" for="title">Заголовок</label>
       <textarea id="title" data-field="title" rows="2" maxlength="1000" class="short"></textarea>
       <label class="label" for="intro">Основной текст</label>
       <textarea id="intro" data-field="intro" rows="8" maxlength="20000"></textarea>
-      <div class="field-group">
-        <label class="label" for="buttonUrl">Ссылка для кнопки</label>
-        <input id="buttonUrl" data-field="buttonUrl" type="url" maxlength="4000" placeholder="https://…" aria-describedby="button-hint" spellcheck="false" autocomplete="url">
-        <span class="hint" id="button-hint">Вставляйте полный адрес включая https:// или http://</span>
-      </div>
+      <input id="buttonUrl" data-field="buttonUrl" type="hidden" value="#"><span id="button-hint" hidden></span>
       <div class="field-group">
         <label class="label" for="duration">Подпись</label>
         <textarea id="duration" data-field="duration" rows="3" maxlength="6000" class="medium"></textarea>
@@ -140,10 +136,10 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <dialog id="guide" aria-labelledby="guide-title">
     <h2 id="guide-title">Из редактора — в Outlook</h2>
-    <ol><li>Измените текст в полях и вставьте ссылку для кнопки.</li><li>Нажмите «Скопировать для Outlook».</li><li>Откройте новое письмо и вставьте через ⌘V на Mac или Ctrl+V на Windows. При необходимости выберите «Сохранить исходное форматирование».</li><li>Добавьте тему и получателей. Сначала отправьте тест себе.</li></ol>
+    <ol><li>Измените заголовок, основной текст и подпись в полях.</li><li>Нажмите «Скопировать для Outlook».</li><li>Откройте новое письмо и вставьте через ⌘V на Mac или Ctrl+V на Windows. При необходимости выберите «Сохранить исходное форматирование».</li><li>Добавьте тему и получателей. Сначала отправьте тест себе.</li></ol>
     <button class="action primary" id="close-guide" type="button">Понятно</button>
   </dialog>
-  <script type="application/json" id="email-template">{"template":"\u003c!doctype html>\n\u003chtml lang=\"ru\" xmlns:o=\"urn:schemas-microsoft-com:office:office\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\u003cmeta name=\"x-apple-disable-message-reformatting\">\n\u003ctitle>__RETRO_SUBJECT__\u003c/title>\n\u003c!--[if gte mso 9]>\u003cxml>\u003co:OfficeDocumentSettings>\u003co:AllowPNG/>\u003co:PixelsPerInch>96\u003c/o:PixelsPerInch>\u003c/o:OfficeDocumentSettings>\u003c/xml>\u003c![endif]-->\n\u003c/head>\n\u003cbody style=\"margin:0;padding:0;background-color:#ffffff;\">\n\u003ctable role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" style=\"width:100%;border-collapse:collapse;\">\u003ctr>\u003ctd align=\"center\" style=\"padding:0;\">\n\u003c!--[if mso]>\u003ctable role=\"presentation\" width=\"640\" align=\"center\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\">\u003ctr>\u003ctd>\u003c![endif]-->\n\u003ctable role=\"presentation\" width=\"100%\" align=\"center\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" style=\"width:100%;max-width:640px;border-collapse:collapse;background-color:#ffffff;\">\n\u003ctr>\u003ctd style=\"padding:0;font-size:0;line-height:0;\">\u003cimg src=\"https://eimage.sendsay.ru/image/sberbank333/web%5Fcontent/outlook%2Dtemplate/img%2D02/header%2D01.png\" width=\"640\" height=\"965\" alt=\"С Новым годом! Зелёная ёлка, подарки и новогодние огни.\" border=\"0\" style=\"display:block;width:100%;max-width:640px;height:auto;border:0;\">\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd style=\"padding:32px 30px 0;color:#333F48;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:24px;word-wrap:break-word;\">\u003cp style=\"margin:0;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:24px;\">\u003cstrong>__RETRO_TITLE__\u003c/strong>\u003c/p>\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd style=\"padding:20px 30px 0;color:#333F48;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:26px;word-wrap:break-word;\">\u003cp style=\"margin:0;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:26px;\">__RETRO_BODY__\u003c/p>\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd align=\"left\" style=\"padding:28px 30px 0;\">\u003ctable role=\"presentation\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" style=\"border-collapse:collapse;\">\u003ctr>\u003ctd bgcolor=\"#244b3b\" style=\"background-color:#244b3b;border:1px solid #244b3b;padding:14px 28px;\">\u003ca href=\"__RETRO_URL__\" style=\"display:inline-block;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:20px;text-decoration:none;font-weight:bold;\">Подробнее\u003c/a>\u003c/td>\u003c/tr>\u003c/table>\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd style=\"padding:32px 30px 36px;color:#333F48;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;word-wrap:break-word;\">\u003cp style=\"margin:0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;\">__RETRO_DURATION__\u003c/p>\u003c/td>\u003c/tr>\n\u003c/table>\n\u003c!--[if mso]>\u003c/td>\u003c/tr>\u003c/table>\u003c![endif]-->\n\u003c/td>\u003c/tr>\u003c/table>\n\u003c/body>\u003c/html>","defaults":{"subject":"Заголовок","title":"Заголовок","intro":"Обычный текст в несколько строчек будет смотреться вот так, обычный текст в несколько строчек будет смотреться вот так, обычный текст\nв несколько строчек будет смотреться вот так","duration":"Иван Третьяков, управляющий директор","buttonUrl":"#"},"width":640,"headerAlt":"С Новым годом! Зелёная ёлка, подарки и новогодние огни.","boardAlt":"","dateAlt":"","footerAlt":""}</script>
+  <script type="application/json" id="email-template">{"template":"\u003c!doctype html>\n\u003chtml lang=\"ru\" xmlns:o=\"urn:schemas-microsoft-com:office:office\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\u003cmeta name=\"x-apple-disable-message-reformatting\">\n\u003ctitle>__RETRO_SUBJECT__\u003c/title>\n\u003c!--[if gte mso 9]>\u003cxml>\u003co:OfficeDocumentSettings>\u003co:AllowPNG/>\u003co:PixelsPerInch>96\u003c/o:PixelsPerInch>\u003c/o:OfficeDocumentSettings>\u003c/xml>\u003c![endif]-->\n\u003c/head>\n\u003cbody style=\"margin:0;padding:0;background-color:#ffffff;\">\n\u003ctable role=\"presentation\" width=\"100%\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" style=\"width:100%;border-collapse:collapse;\">\u003ctr>\u003ctd align=\"center\" style=\"padding:0;\">\n\u003c!--[if mso]>\u003ctable role=\"presentation\" width=\"640\" align=\"center\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\">\u003ctr>\u003ctd>\u003c![endif]-->\n\u003ctable role=\"presentation\" width=\"100%\" align=\"center\" cellspacing=\"0\" cellpadding=\"0\" border=\"0\" style=\"width:100%;max-width:640px;border-collapse:collapse;background-color:#ffffff;\">\n\u003ctr>\u003ctd style=\"padding:0;font-size:0;line-height:0;\">\u003cimg src=\"https://eimage.sendsay.ru/image/sberbank333/web%5Fcontent/outlook%2Dtemplate/img%2D02/header%2D01.png\" width=\"640\" height=\"965\" alt=\"С Новым годом! Зелёная ёлка, подарки и новогодние огни.\" border=\"0\" style=\"display:block;width:100%;max-width:640px;height:auto;border:0;border-radius:20px;\">\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd style=\"padding:32px 30px 0;color:#333F48;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:24px;word-wrap:break-word;\">\u003cp style=\"text-align:center;margin:0;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:24px;\">\u003cstrong>__RETRO_TITLE__\u003c/strong>\u003c/p>\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd style=\"padding:20px 30px 0;color:#333F48;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:26px;word-wrap:break-word;text-align:center;\">\u003cp style=\"text-align:center;margin:0;font-family:Arial,Helvetica,sans-serif;font-size:19px;line-height:26px;\">__RETRO_BODY__\u003c/p>\u003c/td>\u003c/tr>\n\u003ctr>\u003ctd style=\"padding:32px 30px 36px;color:#333F48;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;word-wrap:break-word;\">\u003cp style=\"text-align:center;margin:0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:24px;font-weight:700;\">\u003cstrong>__RETRO_DURATION__\u003c/strong>\u003c/p>\u003c/td>\u003c/tr>\n\u003c/table>\n\u003c!--[if mso]>\u003c/td>\u003c/tr>\u003c/table>\u003c![endif]-->\n\u003c/td>\u003c/tr>\u003c/table>\n\u003c/body>\u003c/html>","defaults":{"subject":"Заголовок","title":"Заголовок","intro":"Обычный текст в несколько строчек будет смотреться вот так, обычный текст в несколько строчек будет смотреться вот так, обычный текст\nв несколько строчек будет смотреться вот так","duration":"Иван Третьяков, управляющий директор","buttonUrl":"#"},"width":640,"headerAlt":"С Новым годом! Зелёная ёлка, подарки и новогодние огни.","boardAlt":"","dateAlt":"","footerAlt":""}</script>
   <script id="mail-engine">
 'use strict';
 function createRetroEngine(config) {
@@ -194,7 +190,7 @@ function createRetroEngine(config) {
     };
     const html=config.template.replace(/__RETRO_(SUBJECT|TITLE|BODY|DURATION|URL)__/g,(_,key)=>values[key]);
     const fragment=html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)[1].trim();
-    const text=[config.headerAlt,state.title,state.intro,config.boardAlt,'Ссылка: '+(href||'#'),config.dateAlt,state.duration,config.footerAlt].filter(value=>value.trim()).join('\n\n');
+    const text=[config.headerAlt,state.title,state.intro,config.boardAlt,config.dateAlt,state.duration,config.footerAlt].filter(value=>value.trim()).join('\n\n');
     return {html,fragment,text,valid:href!==null,width:640,compatibilityVersion:3};
   }
   return Object.freeze({defaults,normalize,safeUrl,generate,width:640});
@@ -209,7 +205,7 @@ function prepareEmailTemplate(html,base,readText) {
   const strong=/<strong\b[^>]*>([\s\S]*?)<\/strong>/i.exec(heading[1]);
   const title=/<title\b[^>]*>([\s\S]*?)<\/title>/i.exec(html);
   const anchor=/<a\b[^>]*\bhref\s*=\s*(["'])([\s\S]*?)\1[^>]*>/i.exec(html);
-  if(!title||!anchor) throw new Error('В шаблоне не найдена тема или ссылка кнопки');
+  if(!title) throw new Error('В шаблоне не найдена тема или ссылка кнопки');
   const innerStart=match=>match.index+match[0].indexOf('>')+1;
   const changes=[
     [innerStart(title),innerStart(title)+title[1].length,'__RETRO_SUBJECT__'],
@@ -220,11 +216,13 @@ function prepareEmailTemplate(html,base,readText) {
     const start=innerStart(heading)+strong.index+strong[0].indexOf('>')+1;
     changes.push([start,start+strong[1].length,'__RETRO_TITLE__']);
   } else changes.push([innerStart(heading),innerStart(heading)+heading[1].length,'__RETRO_TITLE__']);
-  const valueAt=anchor[0].indexOf(anchor[2]);
-  changes.push([anchor.index+valueAt,anchor.index+valueAt+anchor[2].length,'__RETRO_URL__']);
+  if(anchor) {
+    const valueAt=anchor[0].indexOf(anchor[2]);
+    changes.push([anchor.index+valueAt,anchor.index+valueAt+anchor[2].length,'__RETRO_URL__']);
+  }
   let template=html;
   for(const [start,end,value] of changes.sort((a,b)=>b[0]-a[0])) template=template.slice(0,start)+value+template.slice(end);
-  const defaults={subject:readText(title[1]),title:readText(strong?strong[1]:heading[1]),intro:readText(body[1]),duration:readText(footer[1]),buttonUrl:readText(anchor[2])};
+  const defaults={subject:readText(title[1]),title:readText(strong?strong[1]:heading[1]),intro:readText(body[1]),duration:readText(footer[1]),buttonUrl:anchor?readText(anchor[2]):'#'};
   const alts=[...html.matchAll(/<img\b[^>]*\balt\s*=\s*(["'])([\s\S]*?)\1[^>]*>/gi)].map(m=>readText(m[2]));
   return {...base,template,defaults,headerAlt:alts[0]||base.headerAlt,boardAlt:base.boardAlt,dateAlt:base.dateAlt,footerAlt:base.footerAlt};
 }
