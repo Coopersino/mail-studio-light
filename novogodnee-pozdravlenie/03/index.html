@@ -195,7 +195,7 @@ function createRetroEngine(config) {
     // Refresh previous default text while preserving custom drafts.
     for(const key of ['subject','title','intro','duration']) {
       const previous=config.previousDefaults?.[key];
-      if(typeof previous==='string' && result[key].replace(/[\u00a0\u202f]/g,' ')===previous.replace(/[\u00a0\u202f]/g,' ')) result[key]=defaults[key];
+      if(typeof previous==='string' && result[key].replace(/\s+/g,' ').trim()===previous.replace(/\s+/g,' ').trim()) result[key]=defaults[key];
     }
     // Restore the template's word bindings in unchanged drafts saved by older versions.
     for(const key of ['title','intro','duration']) {
